@@ -20,4 +20,9 @@ class LocationHelper
             throw new DecodeException('Failed to decode JSON: ' . $e->getMessage(), 0, $e);
         }
     }
+
+    public static function getAddressKey(array $address): string
+    {
+        return mb_strtolower(trim($address['city'] ?? '')) . '|' . trim($address['postcode'] ?? '');
+    }
 }

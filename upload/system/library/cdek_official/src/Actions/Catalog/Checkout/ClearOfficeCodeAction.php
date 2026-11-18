@@ -16,6 +16,10 @@ class ClearOfficeCodeAction
             return;
         }
 
-        unset($session->data['cdek_office_code'], $session->data['cdek_office_address']);
+        unset(
+            $session->data['cdek_office_code'],
+            $session->data['cdek_office_address'],
+            $session->data['cdek_office_location'],
+        );
     }
 }
