@@ -589,6 +589,12 @@ parameters:
 			path: ../upload/system/library/cdek_official/src/Helpers/EventsHelper.php
 
 		-
+			message: '#^Function utf8_strtolower not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Helpers/LocationHelper.php
+
+		-
 			message: '#^Call to method get\(\) on an unknown class Registry\.$#'
 			identifier: class.notFound
 			count: 1

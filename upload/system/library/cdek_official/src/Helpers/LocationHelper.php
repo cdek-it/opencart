@@ -23,6 +23,6 @@ class LocationHelper
 
     public static function getAddressKey(array $address): string
     {
-        return mb_strtolower(trim($address['city'] ?? '')) . '|' . trim($address['postcode'] ?? '');
+        return utf8_strtolower(trim($address['city'] ?? '')) . '|' . trim($address['postcode'] ?? '');
     }
 }

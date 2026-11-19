@@ -12,11 +12,22 @@ $(() => {
 
     let mapLoaded = false;
 
+    const renderOfficeInfo = () => {
+        $('.cdek_office_info').remove();
+
+        if (!window.cdek || !window.cdek.office_code) return;
+
+        $('button.cdek_btn')
+          .before($('<div class="cdek_office_info"></div>')
+                    .html(`[${window.cdek.office_code}] ${window.cdek.office_address}`));
+    };
+
     const updateGlobalData = () => $.getJSON(
       'index.php?route=extension/shipping/cdek_official/getParams',
       {},
       data => {
           window.cdek = data;
+          renderOfficeInfo();
           if (!mapLoaded && !Object.prototype.hasOwnProperty.call(window, 'CDEKWidget')) {
               $.getScript(`//cdn.jsdelivr.net/npm/@cdek-it/widget@${data.map_version}`);
               $('<style data-cdek>' +
@@ -35,7 +46,7 @@ $(() => {
       });
 
     const addButton = debounce((e) => {
-        $('.cdek_btn').remove();
+        $('.cdek_btn, .cdek_office_info').remove();
         if (e.target.value.indexOf('cdek_official') === -1) return;
 
         if (e.target.value.split('.')[1].indexOf('office') === -1) return;
@@ -91,30 +102,27 @@ $(() => {
             }));
         }
 
-        if (!Object.prototype.hasOwnProperty.call(window, 'cdek') ||
-          !Object.prototype.hasOwnProperty.call(window.cdek, 'office_code') ||
-          window.cdek.office_code === null) {
-            return;
-        }
-        $('.cdek_office_info').remove();
-        $('button.cdek_btn')
-          .before($('<div class="cdek_office_info"></div>')
-                    .html(`[${window.cdek.office_code}] ${window.cdek.office_address}`));
+        renderOfficeInfo();
     }, 100);
 
     const checkShippingMethods = debounce(() => {
         const shippingInputs = $('[name="shipping_method"]');
         if (shippingInputs.length === 0) return;
 
-        shippingInputs.on('change', addButton);
+        updateGlobalData().always(() => {
+            shippingInputs.off('change', addButton).on('change', addButton);
 
-        shippingInputs.each((i, e) => {
-            if (e.type === 'radio' && !e.checked) return;
-            addButton({ target: e });
+            shippingInputs.each((i, e) => {
+                if (e.type === 'radio' && !e.checked) return;
+                addButton({ target: e });
+            });
         });
     }, 300);
 
-    $(document).on('ajaxComplete', checkShippingMethods);
+    $(document).on('ajaxComplete', (event, xhr, settings) => {
+        if (settings.url && settings.url.indexOf('extension/shipping/cdek_official') !== -1) return;
+        checkShippingMethods();
+    });
     checkShippingMethods();
     updateGlobalData();
 });
