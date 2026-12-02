@@ -2,6 +2,7 @@
 
 namespace CDEK\Actions\Catalog\Checkout;
 
+use CDEK\Helpers\LocationHelper;
 use CDEK\RegistrySingleton;
 use Request;
 use Session;
@@ -19,6 +20,7 @@ class CacheOfficeCodeAction
 
         $session->data['cdek_office_code']    = $request->post['office_code'];
         $session->data['cdek_office_address'] = $request->post['office_address'];
+        $session->data['cdek_office_location'] = LocationHelper::getAddressKey($session->data['shipping_address'] ?? []);
 
         (new SaveOrderMetaAction)($request->post['office_code']);
 

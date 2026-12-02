@@ -1,5 +1,6 @@
 <?php
 
+use CDEK\Actions\Catalog\Checkout\ResetOfficeCodeOnAddressChangeAction;
 use CDEK\Contracts\ModelContract;
 use CDEK\Helpers\DeliveryCalculator;
 
@@ -12,6 +13,9 @@ class ModelExtensionShippingCdekOfficial extends ModelContract
         if (empty($address) || !is_array($address)) {
             return null;
         }
+
+        (new ResetOfficeCodeOnAddressChangeAction)($address);
+
         return DeliveryCalculator::getQuoteForAddress($address);
     }
 }

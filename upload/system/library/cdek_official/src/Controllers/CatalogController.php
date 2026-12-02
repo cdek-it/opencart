@@ -5,6 +5,7 @@ namespace CDEK\Controllers;
 use CDEK\Actions\Catalog\Checkout\GetFrontendParamsAction;
 use CDEK\Actions\Catalog\Checkout\GetOfficesAction;
 use CDEK\Actions\Catalog\Checkout\CacheOfficeCodeAction;
+use CDEK\Actions\Catalog\Checkout\ClearOfficeCodeAction;
 use CDEK\Actions\Catalog\Checkout\SaveOrderMetaAction;
 use CDEK\Actions\Catalog\Checkout\ValidateOfficeCodeAction;
 use CDEK\Contracts\ControllerContract;
@@ -38,9 +39,13 @@ class CatalogController extends ControllerContract
     /**
      * @noinspection PhpUnused
      */
-    final public function saveOfficeCode(): void
+    final public function saveOfficeCode(string $route = ''): void
     {
         (new SaveOrderMetaAction)();
+
+        if ($route === 'checkout/success') {
+            (new ClearOfficeCodeAction)();
+        }
     }
 
     /**

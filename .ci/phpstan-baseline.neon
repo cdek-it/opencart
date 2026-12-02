@@ -345,7 +345,7 @@ parameters:
 		-
 			message: '#^Access to property \$data on an unknown class Session\.$#'
 			identifier: class.notFound
-			count: 4
+			count: 7
 			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/CacheOfficeCodeAction.php
 
 		-
@@ -375,6 +375,24 @@ parameters:
 		-
 			message: '#^Access to property \$data on an unknown class Session\.$#'
 			identifier: class.notFound
+			count: 7
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ClearOfficeCodeAction.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Registry\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ClearOfficeCodeAction.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$session contains unknown class Session\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ClearOfficeCodeAction.php
+
+		-
+			message: '#^Access to property \$data on an unknown class Session\.$#'
+			identifier: class.notFound
 			count: 3
 			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/GetFrontendParamsAction.php
 
@@ -443,6 +461,24 @@ parameters:
 			identifier: class.notFound
 			count: 1
 			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/GetOfficesAction.php
+
+		-
+			message: '#^Access to property \$data on an unknown class Session\.$#'
+			identifier: class.notFound
+			count: 8
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ResetOfficeCodeOnAddressChangeAction.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Registry\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ResetOfficeCodeOnAddressChangeAction.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$session contains unknown class Session\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Actions/Catalog/Checkout/ResetOfficeCodeOnAddressChangeAction.php
 
 		-
 			message: '#^Access to property \$data on an unknown class Session\.$#'
@@ -551,6 +587,12 @@ parameters:
 			identifier: class.notFound
 			count: 2
 			path: ../upload/system/library/cdek_official/src/Helpers/EventsHelper.php
+
+		-
+			message: '#^Function utf8_strtolower not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: ../upload/system/library/cdek_official/src/Helpers/LocationHelper.php
 
 		-
 			message: '#^Call to method get\(\) on an unknown class Registry\.$#'
