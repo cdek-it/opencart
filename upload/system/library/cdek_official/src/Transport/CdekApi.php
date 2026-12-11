@@ -43,7 +43,18 @@ class CdekApi
 
     private static function getApiUrl(string $path): string
     {
-        return (self::testModeActive() ? Config::API_TEST_URL : Config::API_URL) . $path;
+        if (!self::testModeActive()) {
+            return Config::API_URL . $path;
+        }
+
+        return (self::getEnvApiUrl() ?? Config::API_TEST_URL) . $path;
+    }
+
+    private static function getEnvApiUrl(): ?string
+    {
+        $url = getenv('CDEK_REST_API');
+
+        return is_string($url) && $url !== '' ? $url : null;
     }
 
     public static function testModeActive(): bool
@@ -53,7 +64,7 @@ class CdekApi
 
     private static function getAuthData(): array
     {
-        return self::testModeActive() ? [
+        return self::testModeActive() && self::getEnvApiUrl() === null ? [
             'grant_type'    => 'client_credentials',
             'client_id'     => Config::TEST_ACCOUNT,
             'client_secret' => Config::TEST_SECRET,
